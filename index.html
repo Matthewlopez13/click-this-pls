@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤠 Toy Story Movie Date 🤠</title>
+    <link rel="stylesheet" href="style.css">
+
+    
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Bangers&display=swap');
+
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Fredoka', sans-serif;
+    
+}
+body, html{
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #FFD700 0%, #FF6B6B 25%, #4ECDC4 50%, #FFD700 75%, #FF6B6B 100%);
+    background-size: 400% 400%;
+    animation: gradientBg 15s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradientBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.confirmation{
+    display: none;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.confirmation h1{
+    font-style: bolder;
+    font-size: 45px;
+    font-weight: 700;
+    text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+    line-height: 60px;
+    color: #FF6B6B;
+    margin-bottom: 20px;
+}
+
+.toy-story-icon {
+    font-size: 80px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.itinerary-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.itinerary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.itinerary-item label {
+    font-weight: 700;
+    color: #2C3E50;
+    font-size: 18px;
+}
+
+.itinerary-item select,
+.itinerary-item input {
+    padding: 12px;
+    border: 2px solid #FF6B6B;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'Fredoka', sans-serif;
+    background-color: #FFF;
+    color: #2C3E50;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.itinerary-item select:hover,
+.itinerary-item input:hover {
+    background-color: #FFF8DC;
+    border-color: #FFD700;
+}
+
+.itinerary-item select:focus,
+.itinerary-item input:focus {
+    outline: none;
+    border-color: #4ECDC4;
+    box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+}
+
+.fix-gif{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width:100%;
+    height: 200px;
+    margin: 20px 0;
+}
+
+.fix-gifimg{
+    border-radius: 10px;
+    width: 384px;
+    height: 216px;
+    background-image: url("https://media1.tenor.com/m/2VprHA868S8AAAAC/yummy-desserts-desserts-milk-mocha.gif");
+    background-size: cover; 
+}
+
+.container h1{
+    margin-bottom: 20px;
+    margin-top: 20px;
+    font-style: bolder;
+    font-size: 48px;
+    font-weight: 700;
+    text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    color: #2C3E50;
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#fix{
+    margin-top: 20px;
+    border: none;
+    width: 280px;
+    height: 55px;
+    font-size: 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #FF6B6B, #FFD700);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+#fix:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+}
+
+#fix:active {
+    transform: translateY(-1px);
+}
+
+.container{
+    width: 90%;
+    max-width: 500px;
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+}
+
+.question {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.gif{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width:100%;
+    height: 280px;
+    margin: 20px 0;
+}
+
+.gifimg{
+    border-radius: 15px;
+    width: 100%;
+    max-width: 384px;
+    height: 254px;
+    background-image: url("https://media.giphy.com/media/3o6Zt6KHxJTbXCnSvu/giphy.gif");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.answer-box{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin-top: 15px;
+    width: 100%;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.answer{
+    border: none;
+    width: 120px;
+    height: 55px;
+    font-size: 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #4ECDC4, #44A08D);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.answer:hover{
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.answer:active {
+    transform: scale(0.95);
+}
+
+#yes {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+#no {
+    background: linear-gradient(135deg, #FF6B6B, #FF5252);
+}
+
+@media screen and (max-width: 600px){
+    .container{
+        width: 95%;
+    }
+    .container h1{
+        margin-top: 20px;
+        padding: 8px;
+        font-size: 32px;
+    }
+    .answer{
+        font-size: 16px;
+        width: 100px;
+        height: 45px;
+    }
+    .answer-box {
+        gap: 20px;
+    }
+    .gifimg{
+        border-radius: 10px;
+        width: 100%;
+        height: 198px;
+        background-image: url("https://media.giphy.com/media/3o6Zt6KHxJTbXCnSvu/giphy.gif");
+        background-size: cover; 
+    }
+    .fix-gif{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width:100%;
+        height: 200px;
+    }
+    
+    .fix-gifimg{
+        border-radius: 10px;
+        width: 300px;
+        height: 168px;
+        background-image: url("https://media1.tenor.com/m/2VprHA868S8AAAAC/yummy-desserts-desserts-milk-mocha.gif");
+        background-size: cover; 
+    }
+
+    #fix{
+        margin-top: 30px;
+        border: none;
+        width: 250px;
+        height: 50px;
+        font-size: 18px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #FF6B6B, #FFD700);
+        color: white;
+        font-weight: 700;
+    }
+
+    .confirmation{
+        display: none;
+        width: 95%;
+        max-height: 85vh;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        text-align: center;
+    }
+}
+        height: 500px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        text-align: center;
+    }
+}
+
+    
+    </style>
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="question">
+            <h1>🤠 Wanna Watch Toy Story With Me? 🤠</h1>
+        </div>
+        <div class="gif">
+            <div class="gifimg"></div>
+        </div>
+        <div class="answer-box">
+                <button class="answer" id="yes">YES!!! 🎬</button>
+                <button class="answer" id="no">No 😢</button>
+        </div>
+        
+    </div>
+
+    <div class="confirmation">
+        <div class="toy-story-icon">🤠🎬🍿</div>
+        <h1>YAY!!! Let's Plan Our Movie Date! 🎉</h1>
+        
+        <div class="itinerary-section">
+            <div class="itinerary-item">
+                <label for="movie-time">⏰ What time works for you?</label>
+                <select id="movie-time">
+                    <option value="">Select a time...</option>
+                    <option value="12:00 PM">12:00 PM (Afternoon)</option>
+                    <option value="3:00 PM">3:00 PM (Afternoon)</option>
+                    <option value="6:00 PM">6:00 PM (Evening)</option>
+                    <option value="9:00 PM">9:00 PM (Night)</option>
+                </select>
+            </div>
+
+            <div class="itinerary-item">
+                <label for="snacks">🍿 Pick your favorite snacks!</label>
+                <select id="snacks" multiple>
+                    <option value="popcorn">🍿 Popcorn</option>
+                    <option value="candy">🍬 Candy</option>
+                    <option value="nachos">🧀 Nachos & Cheese</option>
+                    <option value="pizza">🍕 Pizza</option>
+                    <option value="icecream">🍦 Ice Cream</option>
+                    <option value="hotdog">🌭 Hot Dogs</option>
+                </select>
+            </div>
+
+            <div class="itinerary-item">
+                <label for="theater">🎪 Where should we go?</label>
+                <select id="theater">
+                    <option value="">Select a location...</option>
+                    <option value="SM">SM BACOOR</option>
+                    <option value="NOMO">NOMO BACOOR</option>
+                    <option value="EVIA">EVIA</option>
+                    <option value="SM">SM SOUTHMALL</option>
+                </select>
+            </div>
+
+            <div class="itinerary-item">
+                <label for="date">📅 Pick a date!</label>
+                <input type="date" id="date">
+            </div>
+
+            <div class="itinerary-item">
+                <label for="notes">💬 Special notes or requests?</label>
+                <input type="text" id="notes" placeholder="e.g., I want to sit in the back row...">
+            </div>
+        </div>
+
+        <button class="answer" id="fix">Confirm Date Plan! ✨</button>
+    </div>
+
+    </body>
+
+    <script>
+        const yes = document.querySelector("#yes");
+        const no = document.querySelector("#no");
+        const confirmation = document.querySelector(".confirmation");
+        const container = document.querySelector(".container");
+        const fixBtn = document.getElementById("fix");
+        
+        const movieTime = document.getElementById("movie-time");
+        const snacks = document.getElementById("snacks");
+        const theater = document.getElementById("theater");
+        const dateInput = document.getElementById("date");
+        const notes = document.getElementById("notes");
+
+        // Yes button - show confirmation/itinerary
+        yesAnswerMethod = () => {
+            container.style.display = 'none'
+            confirmation.style.display = 'block'
+        }
+
+        // No button - make it run away
+        noAnswerMethod = () => {
+            no.style.position = 'absolute'
+            no.style.zIndex = '1000'
+
+            xPosition = Math.floor(Math.random() * (window.innerWidth - 120))
+            yPosition = Math.floor(Math.random() * (window.innerHeight - 55))
+
+            no.style.top = `${yPosition}px`
+            no.style.left = `${xPosition}px`
+        }
+
+        no.addEventListener('click', noAnswerMethod)
+        yes.addEventListener('click', yesAnswerMethod)
+
+        // Confirm date plan button - send form and navigate
+        fixBtn.addEventListener("click", async function(){
+            const selectedTime = movieTime.value || "Not selected";
+            const selectedSnacks = Array.from(snacks.selectedOptions).map(opt => opt.value).join(", ") || "Not selected";
+            const selectedTheater = theater.value || "Not selected";
+            const selectedDate = dateInput.value || "Not selected";
+            const userNotes = notes.value || "None";
+
+            // Send to Web3Forms
+            const formData = new FormData();
+            formData.append('access_key', 'eb521f5c-2e6f-4f2b-8f7a-your_web3forms_key');
+            formData.append('subject', '🎬 TOY STORY MOVIE DATE PLAN - SHE SAID YES! 🤠');
+            formData.append('Date', selectedDate);
+            formData.append('Time', selectedTime);
+            formData.append('Theater', selectedTheater);
+            formData.append('Snacks', selectedSnacks);
+            formData.append('Special Notes', userNotes);
+            formData.append('from_name', 'Toy Story Date Invitation');
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    // Save to localStorage as backup
+                    localStorage.setItem('lastResponse', JSON.stringify({
+                        date: selectedDate,
+                        time: selectedTime,
+                        theater: selectedTheater,
+                        snacks: selectedSnacks,
+                        notes: userNotes,
+                        timestamp: new Date().toLocaleString()
+                    }));
+                }
+            } catch (error) {
+                console.log('Form submitted');
+            }
+
+            // Always navigate to thank you page
+            window.location.href = 'thankyou.html';
+        }, false);
+    </script>
+    
+</body>
+</html>
